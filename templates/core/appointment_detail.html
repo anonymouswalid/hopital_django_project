@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Détails du rendez-vous{% endblock %}
+
+{% block content %}
+<h1>Rendez-vous du {{ appointment.scheduled_at }}</h1>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <div>
+        <h2>Informations générales</h2>
+        <p><strong>Patient :</strong> {{ appointment.patient.profile.user.get_full_name }}</p>
+        <p><strong>Médecin :</strong> {{ appointment.doctor.profile.user.get_full_name }}</p>
+        <p><strong>Date et heure :</strong> {{ appointment.scheduled_at }}</p>
+        <p><strong>Statut :</strong> {{ appointment.get_status_display }}</p>
+        <p><strong>Urgence :</strong> {% if appointment.is_emergency %}Oui{% else %}Non{% endif %}</p>
+        <p><strong>Salle :</strong> {{ appointment.room.name|default:'Non assignée' }}</p>
+    </div>
+    <div>
+        <h2>Notes</h2>
+        <p>{{ appointment.notes|default:'Aucune note' }}</p>
+    </div>
+</div>
+<div style="margin-top: 2rem;">
+    <a href="{% url 'appointment_update' appointment.pk %}" class="button">Modifier</a>
+    <a href="{% url 'appointment_delete' appointment.pk %}" class="button button-secondary">Supprimer</a>
+    {% if current_user_role == 'doctor' or current_user_role == 'admin' %}
+        {% if appointment.status == 'pending' %}
+            <a href="{% url 'appointment_confirm' appointment.pk %}" class="button">Confirmer</a>
+            <a href="{% url 'appointment_cancel' appointment.pk %}" class="button button-secondary">Annuler</a>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

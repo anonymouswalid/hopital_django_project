@@ -1,0 +1,57 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<h1>Tableau de bord</h1>
+
+{% if role == 'admin' %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+    <div style="border: 1px solid #dee2e6; padding: 1rem; border-radius: 5px;">
+        <h3>Statistiques générales</h3>
+        <p><strong>Patients :</strong> {{ patients }}</p>
+        <p><strong>Médecins :</strong> {{ doctors }}</p>
+        <p><strong>Rendez-vous aujourd'hui :</strong> {{ appointments_today }}</p>
+        <p><strong>Rendez-vous cette semaine :</strong> {{ appointments_week }}</p>
+        <p><strong>Ressources disponibles :</strong> {{ resources_available }}</p>
+        <p><strong>Factures en attente :</strong> {{ invoices_pending }}</p>
+        <p><strong>Urgences cette semaine :</strong> {{ emergency_count }}</p>
+        <p><strong>Revenus du mois :</strong> {{ revenue_month }}€</p>
+    </div>
+</div>
+{% elif role == 'doctor' %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+    <div style="border: 1px solid #dee2e6; padding: 1rem; border-radius: 5px;">
+        <h3>Mes statistiques</h3>
+        <p><strong>Rendez-vous cette semaine :</strong> {{ appointments_doctor }}</p>
+        <p><strong>Dossiers créés cette semaine :</strong> {{ records_doctor }}</p>
+    </div>
+</div>
+{% elif role == 'patient' %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+    <div style="border: 1px solid #dee2e6; padding: 1rem; border-radius: 5px;">
+        <h3>Mes informations</h3>
+        <p><strong>Rendez-vous à venir :</strong> {{ appointments_patient }}</p>
+        <p><strong>Dossiers médicaux :</strong> {{ records_patient }}</p>
+        <p><strong>Factures en attente :</strong> {{ invoices_patient }}</p>
+    </div>
+</div>
+{% endif %}
+
+<div style="margin-top: 2rem;">
+    <h2>Actions rapides</h2>
+    {% if role == 'admin' %}
+        <a href="{% url 'patient_create' %}" class="button">Créer un patient</a>
+        <a href="{% url 'resource_list' %}" class="button">Gérer les ressources</a>
+        <a href="{% url 'report_list' %}" class="button">Voir les rapports</a>
+    {% elif role == 'doctor' %}
+        <a href="{% url 'record_create' %}" class="button">Nouveau dossier médical</a>
+        <a href="{% url 'appointment_list' %}" class="button">Voir mes rendez-vous</a>
+    {% elif role == 'patient' %}
+        <a href="{% url 'appointment_create' %}" class="button">Prendre rendez-vous</a>
+        <a href="{% url 'document_list' %}" class="button">Mes documents</a>
+        <a href="{% url 'invoice_list' %}" class="button">Mes factures</a>
+    {% endif %}
+    <a href="{% url 'notification_list' %}" class="button">Notifications</a>
+</div>
+{% endblock %}

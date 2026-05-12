@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Rendez-vous{% endblock %}
+
+{% block content %}
+<h1>Rendez-vous</h1>
+<a href="{% url 'appointment_create' %}" class="button">Nouveau rendez-vous</a>
+<table>
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Médecin</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th>Urgence</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment.patient.profile.user.get_full_name }}</td>
+                <td>{{ appointment.doctor.profile.user.get_full_name }}</td>
+                <td>{{ appointment.scheduled_at }}</td>
+                <td>{{ appointment.get_status_display }}</td>
+                <td>{{ appointment.is_emergency|yesno:'Oui,Non' }}</td>
+                <td>
+                    <a href="{% url 'appointment_detail' appointment.pk %}">Voir</a>
+                    {% if current_user_role == 'doctor' or current_user_role == 'admin' %}
+                        {% if appointment.status == 'pending' %}
+                            | <a href="{% url 'appointment_confirm' appointment.pk %}">Confirmer</a>
+                            | <a href="{% url 'appointment_cancel' appointment.pk %}">Annuler</a>
+                        {% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="6">Aucun rendez-vous programmé.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

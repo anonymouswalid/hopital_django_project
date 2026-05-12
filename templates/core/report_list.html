@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Rapports d'activité{% endblock %}
+
+{% block content %}
+<h1>Rapports d'activité</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>Période</th>
+            <th>Patients</th>
+            <th>Rendez-vous</th>
+            <th>Revenus</th>
+            <th>Urgences</th>
+            <th>Date de génération</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for report in reports %}
+            <tr>
+                <td>{{ report.get_report_type_display }}</td>
+                <td>{{ report.period_start }} - {{ report.period_end }}</td>
+                <td>{{ report.total_patients }}</td>
+                <td>{{ report.total_appointments }}</td>
+                <td>{{ report.total_revenue }}€</td>
+                <td>{{ report.emergency_count }}</td>
+                <td>{{ report.generated_at }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="7">Aucun rapport trouvé.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

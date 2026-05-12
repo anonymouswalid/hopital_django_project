@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital - {% block title %}{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+            <a href="{% url 'dashboard' %}" class="brand">Gestion Hospitalière</a>
+            {% if show_role_badge %}
+                {% if current_user_role_display %}
+                    <span class="role-badge role-{{ current_user_role|default:'user' }}">{{ current_user_role_display }}</span>
+                {% else %}
+                    <span class="role-badge role-user">Utilisateur</span>
+                {% endif %}
+            {% endif %}
+        </div>
+        {% if user.is_authenticated %}
+            <nav style="float:right;">
+                <a href="{% url 'dashboard' %}">Tableau de bord</a>
+                {% if current_user_role == 'admin' %}
+                    <a href="{% url 'patient_list' %}">Patients</a>
+                    <a href="{% url 'resource_list' %}">Ressources</a>
+                    <a href="{% url 'report_list' %}">Rapports</a>
+                {% elif current_user_role == 'doctor' %}
+                    <a href="{% url 'patient_list' %}">Patients</a>
+                    <a href="{% url 'appointment_list' %}">Rendez-vous</a>
+                    <a href="{% url 'record_list' %}">Dossiers</a>
+                {% elif current_user_role == 'patient' %}
+                    <a href="{% url 'appointment_list' %}">Mes RDV</a>
+                    <a href="{% url 'record_list' %}">Mes dossiers</a>
+                    <a href="{% url 'document_list' %}">Documents</a>
+                    <a href="{% url 'invoice_list' %}">Factures</a>
+                {% endif %}
+                <a href="{% url 'notification_list' %}">Notifications</a>
+                <a href="{% url 'profile_detail' %}">Profil</a>
+                <a href="{% url 'logout' %}">Déconnexion</a>
+            </nav>
+        {% else %}
+            <nav>
+                <a href="{% url 'home' %}">Accueil</a>
+                <a href="{% url 'signup' %}">Inscription</a>
+                <a href="{% url 'login' %}">Connexion</a>
+            </nav>
+        {% endif %}
+    </div>
+</header>
+<main class="site-main">
+    <div class="container">
+        {% for message in messages %}
+            <div class="alert {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </div>
+</main>
+</body>
+</html>

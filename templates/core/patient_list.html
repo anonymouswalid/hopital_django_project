@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Liste des patients{% endblock %}
+
+{% block content %}
+<h1>Liste des patients</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Date de naissance</th>
+            <th>Genre</th>
+            <th>Détails</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for patient in patients %}
+            <tr>
+                <td>{{ patient.profile.user.get_full_name }}</td>
+                <td>{{ patient.birth_date }}</td>
+                <td>{{ patient.gender }}</td>
+                <td><a href="{% url 'patient_detail' patient.pk %}">Voir</a></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Aucun patient trouvé.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

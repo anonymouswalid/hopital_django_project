@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Dossiers médicaux{% endblock %}
+
+{% block content %}
+<h1>Dossiers médicaux</h1>
+<a href="{% url 'record_create' %}" class="button">Nouveau dossier médical</a>
+<table>
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Médecin</th>
+            <th>Date</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+            <tr>
+                <td>{{ record.patient.profile.user.get_full_name }}</td>
+                <td>{{ record.doctor.profile.user.get_full_name }}</td>
+                <td>{{ record.created_at }}</td>
+                <td>{{ record.notes|truncatechars:80 }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Aucun dossier médical enregistré.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

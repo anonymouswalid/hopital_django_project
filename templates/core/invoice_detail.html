@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Détails de la facture{% endblock %}
+
+{% block content %}
+<h1>Facture #{{ invoice.pk }}</h1>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <div>
+        <h2>Informations générales</h2>
+        <p><strong>Patient :</strong> {{ invoice.patient.profile.user.get_full_name }}</p>
+        <p><strong>Montant :</strong> {{ invoice.amount }}€</p>
+        <p><strong>Statut :</strong> {{ invoice.get_status_display }}</p>
+        <p><strong>Date d'émission :</strong> {{ invoice.issued_at }}</p>
+        <p><strong>Date d'échéance :</strong> {{ invoice.due_date|default:'-' }}</p>
+    </div>
+    <div>
+        <h2>Description</h2>
+        <p>{{ invoice.description|default:'-' }}</p>
+        {% if invoice.appointment %}
+        <p><strong>Rendez-vous associé :</strong> {{ invoice.appointment.scheduled_at }} avec Dr {{ invoice.appointment.doctor.profile.user.get_full_name }}</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

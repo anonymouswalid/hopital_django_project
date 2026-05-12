@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Profil utilisateur{% endblock %}
+
+{% block content %}
+<h1>Mon profil</h1>
+<p><strong>Nom :</strong> {{ profile.user.get_full_name }}</p>
+<p><strong>Email :</strong> {{ profile.user.email }}</p>
+<p><strong>Rôle :</strong> {{ profile.get_role_display }}</p>
+<p><strong>Téléphone :</strong> {{ profile.phone|default:'Non renseigné' }}</p>
+<p><strong>Adresse :</strong> {{ profile.address|default:'Non renseigné' }}</p>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Créer un patient{% endblock %}
+
+{% block content %}
+<h1>Créer un patient</h1>
+<form method="post">
+    {% csrf_token %}
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div>
+            <h3>Informations utilisateur</h3>
+            <label for="id_username">Nom d'utilisateur:</label>
+            {{ form.username }}<br><br>
+
+            <label for="id_first_name">Prénom:</label>
+            {{ form.first_name }}<br><br>
+
+            <label for="id_last_name">Nom:</label>
+            {{ form.last_name }}<br><br>
+
+            <label for="id_email">Email:</label>
+            {{ form.email }}<br><br>
+
+            <label for="id_phone">Téléphone:</label>
+            <input type="text" name="phone" id="id_phone"><br><br>
+
+            <label for="id_address">Adresse:</label>
+            <textarea name="address" id="id_address"></textarea><br><br>
+        </div>
+        <div>
+            <h3>Informations médicales</h3>
+            <label for="id_birth_date">Date de naissance:</label>
+            {{ form.birth_date }}<br><br>
+
+            <label for="id_gender">Genre:</label>
+            {{ form.gender }}<br><br>
+
+            <label for="id_emergency_contact">Contact d'urgence:</label>
+            {{ form.emergency_contact }}<br><br>
+
+            <label for="id_insurance">Assurance:</label>
+            {{ form.insurance }}<br><br>
+
+            <label for="id_allergies">Allergies:</label>
+            {{ form.allergies }}<br><br>
+
+            <label for="id_medical_history">Antécédents médicaux:</label>
+            {{ form.medical_history }}<br><br>
+        </div>
+    </div>
+    <button type="submit" class="button">Créer le patient</button>
+</form>
+{% endblock %}

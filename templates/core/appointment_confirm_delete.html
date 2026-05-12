@@ -1,0 +1,13 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Supprimer un rendez-vous{% endblock %}
+
+{% block content %}
+<h1>Supprimer le rendez-vous</h1>
+<p>Êtes-vous sûr de vouloir supprimer le rendez-vous du {{ appointment.scheduled_at }} avec {{ appointment.patient.profile.user.get_full_name }} ?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="button button-secondary">Confirmer la suppression</button>
+    <a href="{% url 'appointment_detail' appointment.pk %}" class="button">Annuler</a>
+</form>
+{% endblock %}

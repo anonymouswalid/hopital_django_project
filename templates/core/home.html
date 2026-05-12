@@ -1,0 +1,37 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div>
+        <h1 class="hero-title">Système hospitalier intelligent</h1>
+        <p class="hero-subtitle">Une plateforme unifiée pour l'administration, le personnel médical et les patients. Gérez les rendez-vous, suivez les dossiers médicaux et améliorez l'expérience patient avec une interface claire et moderne.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.5rem;">
+            <a href="{% url 'signup' %}" class="button button-primary">Créer un compte patient</a>
+            <a href="{% url 'login' %}" class="button button-secondary">Se connecter</a>
+        </div>
+    </div>
+</section>
+
+<div class="card-grid">
+    <div class="card">
+        <h2>Administrateur</h2>
+        <p>Gérez les patients, les rendez-vous, les ressources et les rapports depuis une seule interface.</p>
+        <a href="{% url 'login' %}" class="button button-primary">Connexion Admin</a>
+    </div>
+    <div class="card">
+        <h2>Personnel médical</h2>
+        <p>Consultez les demandes de rendez-vous, le planning du jour et les dossiers patients.</p>
+        <a href="{% url 'login' %}" class="button button-primary">Connexion Personnel</a>
+    </div>
+    <div class="card">
+        <h2>Patient</h2>
+        <p>Inscrivez-vous ou connectez-vous pour accéder à votre dossier médical et demander un rendez-vous.</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a href="{% url 'signup' %}" class="button button-primary">Inscription Patient</a>
+            <a href="{% url 'login' %}" class="button button-secondary">Connexion Patient</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

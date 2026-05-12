@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Dossier médical{% endblock %}
+
+{% block content %}
+<h1>Dossier médical - {{ record.patient.profile.user.get_full_name }}</h1>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <div>
+        <h2>Informations générales</h2>
+        <p><strong>Date de création :</strong> {{ record.created_at }}</p>
+        <p><strong>Médecin :</strong> {{ record.doctor.profile.user.get_full_name|default:'Non spécifié' }}</p>
+        <p><strong>Patient :</strong> {{ record.patient.profile.user.get_full_name }}</p>
+    </div>
+    <div>
+        <h2>Diagnostic et traitement</h2>
+        <p><strong>Diagnostic :</strong> {{ record.diagnosis|default:'-' }}</p>
+        <p><strong>Traitement :</strong> {{ record.treatment|default:'-' }}</p>
+    </div>
+</div>
+
+<h2>Notes de consultation</h2>
+<div style="border: 1px solid #dee2e6; padding: 1rem; border-radius: 5px; margin-bottom: 2rem;">
+{{ record.notes|linebreaks }}
+</div>
+
+<h2>Prescription</h2>
+<div style="border: 1px solid #dee2e6; padding: 1rem; border-radius: 5px; margin-bottom: 2rem;">
+{{ record.prescription|linebreaks|default:'Aucune prescription' }}
+</div>
+
+<h2>Résultats d'examens</h2>
+<div style="border: 1px solid #dee2e6; padding: 1rem; border-radius: 5px; margin-bottom: 2rem;">
+{{ record.exam_results|linebreaks|default:'Aucun résultat' }}
+</div>
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'record_update' record.pk %}" class="button">Modifier</a>
+    <a href="{% url 'record_delete' record.pk %}" class="button button-secondary">Supprimer</a>
+</div>
+{% endblock %}

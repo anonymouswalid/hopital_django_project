@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Gestion des ressources{% endblock %}
+
+{% block content %}
+<h1>Gestion des ressources</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>Disponible</th>
+            <th>Localisation</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for resource in resources %}
+            <tr>
+                <td>{{ resource.name }}</td>
+                <td>{{ resource.get_resource_type_display }}</td>
+                <td>{% if resource.available %}Oui{% else %}Non{% endif %}</td>
+                <td>{{ resource.location|default:'-' }}</td>
+                <td>
+                    <button onclick="toggleAvailability({{ resource.id }}, {{ resource.available|lower }})">
+                        {% if resource.available %}Marquer indisponible{% else %}Marquer disponible{% endif %}
+                    </button>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">Aucune ressource trouvée.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+function toggleAvailability(resourceId, currentStatus) {
+    fetch(`/api/resources/${resourceId}/toggle/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    }).then(() => location.reload());
+}
+</script>
+{% endblock %}

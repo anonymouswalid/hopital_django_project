@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Planifier un rendez-vous{% endblock %}
+
+{% block content %}
+<h1>Planifier un rendez-vous</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="button">Enregistrer</button>
+</form>
+{% endblock %}

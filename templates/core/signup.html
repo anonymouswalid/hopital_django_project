@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Inscription Patient{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="card" style="max-width: 760px; margin: auto;">
+        <h1>Inscription patient</h1>
+        <p>Créez votre compte sécurisé pour accéder à votre dossier médical et demander des rendez-vous.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="button button-primary">Créer mon compte</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

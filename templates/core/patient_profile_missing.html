@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Compte patient incomplet{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="card" style="max-width:720px; margin:auto;">
+        <h1>Profil patient manquant</h1>
+        <p>Votre compte est bien connecté, mais aucune fiche patient n'est associée.</p>
+        <p>Pour continuer, veuillez contacter l'administrateur afin qu'il lie votre compte à un dossier patient.</p>
+        <p>Si vous n'avez pas encore de compte patient, utilisez le formulaire d'inscription.</p>
+        <a href="{% url 'signup' %}" class="button button-primary">Créer un compte patient</a>
+        <a href="{% url 'logout' %}" class="button button-secondary">Déconnexion</a>
+    </div>
+</section>
+{% endblock %}
